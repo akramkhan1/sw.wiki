@@ -31,13 +31,13 @@ Rules for PHP variables:
 ## Method Naming Convention:
 Method names should have lowercase letters with words separately by underscores.To avoid name clashes with sub-classes.PHP has over 1000 built-in functions that can be called directly, from within a script, to perform a specific task.
 ### Example:
-            <?php
-function writeMsg() {
-  echo "Hello world!";
-}
+           
+              function writeMsg() {
+               echo "Hello world!";
+                }
 
-writeMsg(); // call the function
-?>
+               writeMsg(); // call the function
+                
 Output: Hello world!
 
 ## Constant Naming Convention:
