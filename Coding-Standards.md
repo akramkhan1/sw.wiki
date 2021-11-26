@@ -1,42 +1,44 @@
 ## Introduction:
-Python is a scripting language and it is quite simple.To ensure properly formatted code,the python language has some programming guidelines outlined in PEP8- for example consistent indentation,a specific line length etc.It was designed with an emphasis on code readability,and its syntax allows programmers to express their concepts in fewer lines of code.We are going to use python 3 version for our project
+PHP is a server side scripting language. that is used to develop Static websites or Dynamic websites or Web applications. PHP stands for Hypertext Pre-processor, that earlier stood for Personal Home Pages.PHP scripts can only be interpreted on a server that has PHP installed.The client computers accessing the PHP scripts require a web browser only.A PHP file contains PHP tags and ends with the extension “.php”.We are going to use python 7.0.1 version for our project
 
 
 
 ## Variable Naming Convention:
 Variable names should be meaningful. Instead of x, we can write first_number.
 
-Rules for Python variables:
+Rules for PHP variables:
+* A variable starts with the $ sign, followed by the name of the variable
 * A variable name must start with a letter or the underscore character
 * A variable name cannot start with a number
 * A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )
-* Variable names are case-sensitive (age, Age and AGE are three different variables)
-* Variables can't start with $, &, % characters
-* If variables consist of multiple words, they must be joined using underscore (_) and not whitespaces.
+* Variables can't start with &, % characters
+* Variable names are case-sensitive ($age and $AGE are two different variables)
 ### Example:
              #Legal variable names:
-              myvar = "John"
-              my_var = "John"
-              _my_var = "John"
-              myVar = "John"
-              MYVAR = "John"
-              myvar2 = "John"
+              $myvar = "John"
+              $my_var = "John"
+              $_my_var = "John"
+              $myVar = "John"
+              $MYVAR = "John"
+              $myvar2 = "John"
 
               #Illegal variable names:
-              2myvar = "John"
-              my-var = "John"
+              $2myvar = "John"
+              $my-var = "John"
               my var = "John"
 
 
 ## Method Naming Convention:
-Method names should have lowercase letters with words separately by underscores.To avoid name clashes with sub-classes,use two leading underscores to invoke Python’s naming convention.Non-public method should begin with a single underscore.
+Method names should have lowercase letters with words separately by underscores.To avoid name clashes with sub-classes.PHP has over 1000 built-in functions that can be called directly, from within a script, to perform a specific task.
 ### Example:
-            class Pet(object):        #This is class
-            def my_method(self):      #This is method
-                print("I am a Cat")
-            cat = Pet()
-            cat.my_method()
-Output: I am a Cat
+            <?php
+function writeMsg() {
+  echo "Hello world!";
+}
+
+writeMsg(); // call the function
+?>
+Output: Hello world!
 
 ## Constant Naming Convention:
 
@@ -46,172 +48,111 @@ Constants are usually defined on a module level and written in all capital lette
             MAX_NUMBER = 1000
 
 ## Class Naming Convention:
-* Start each word with a capital letter. 
-* Do not separate words with underscores.
-* Class names should normally use the CapWords convention.
-* Python’s built-in classes, however are typically lowercase words
+Constants as the name intends are meant to store the values which don’t change throughout the program. So what kind of values are supposed to be constants? They are Database Credentials, API Keys and Mathematical constants as well. There are two types of constants you can find in PHP language – Global and Class-based.
 ### Example:
-            class CoffeeMachine:
+           define(name, value, case-insensitive)
+           define(‘DB_HOST’, ‘localhost’);
 
 ## Instance Variables
-* Instance variable names should be all lower case
-* Words in an instance variable name should be separated by an underscore
-* Non-public instance variables should begin with a single underscore
-* If an instance name needs to be mangled, two underscores may begin its name
+Objects are also known as instance. Member Variable − These are the variables defined inside a class. This data will be invisible to the outside of the class and can be accessed via member functions. These variables are called attribute of the object once an object is created.
 
 ### Example:
-               In the Shark class example below, name and age are instance variables:
-
-                             class Shark:
-                                 def __init__(self, name, age):
-                                     self.name = name
-                                     self.age = age
+                    <?php   
+                          class Myclass
+                               {
+                                  public $font_size =10;
+                               }
+                          $f = new MyClass;
+                          echo $f->font_size;
+                    ?>
 
 ## Class variables 
 * Class variable names should be all lower case
-* Words in an class variable name should be separated by an underscore
-* Non-public class variables should begin with a single underscore
-* If a class name needs to be mangled, two underscores may begin its name
+* Words in an class variable name should be separated by a space and $
 
 ### Example:
-                class Shark:
-                    animal_type = "fish"
+                class Fruit {
+                    var $name;
+                    public $color;
+                    )
 
 ## Package Naming Convention:
-* Package names should be all lower case
-* When multiple words are needed, an underscore should separate them
-* It is usually preferable to stick to 1 word names
+All package names start with an uppercase character and usually are written in UpperCamelCase. In order to avoid problems with different filesystems, only the characters a-z, A-Z, 0-9 and the dash sign “-” are allowed for package names – don’t use special characters.
 
-### Example:  
-              import pkg.mod1
+The full package key is then built by combining the vendor namespace and the package, like Neos.Eel or Acme.Demo.
+
 
 ## Modules:
-* Module names should be all lower case
-* When multiple words are needed, an underscore should separate them
-* It is usually preferable to stick to 1 word names
-* When using a function from a module, use the syntax: **module_name.function_name.**
+One of the problems often encountered when working with independently developed code are class name collisions. For example, a lot of modules come with an admin controller. To avoid collisions, in Fuel every module lives in its own PHP namespace, which must be named identical to the folder name of the module.
 ### Example:
-              import mymodule
+              namespace Mymodule;
 
-              mymodule.greeting("Jonathan")
+                 class Controller_Widget
+                         {}
 
 ## Method Arguments:
-* Instance methods should have their first argument named ‘self’.
-* Class methods should have their first argument named ‘cls’
+PHP supports passing arguments by value (the default), passing by reference, and default argument values. Variable-length argument lists and Named Arguments are also supported. As of PHP 8.0. 0, the list of function arguments may include a trailing comma, which will be ignored.
 
 ### Example:
-             class MyClass:
-                 def method(self):
-                     return 'instance method called', self
-
-             @classmethod             # The @classmethod form is a function decorator 
-                 def classmethod(cls):
-                     return 'class method called', cls
-
+             function takes_array($input)
+              {
+                  echo "$input[0] + $input[1] = ", $input[0]+$input[1];
+              }
 
 
 ## Indentation:
 
-Indentation refers to the spaces at the beginning of a code line. Python uses indentation to indicate a block of code. In this project, we will use 4 spaces per indentation level. 
+Spacing and indentation should be consistent throughout your code. Many developers choose to use 4-space or 2-space indentation. In PHP, each nested statement (e.g., a statement following a "{" brace) should be indented exactly once more than the previous line's indentation. In this project, we will use 4 spaces per indentation level. 
 ### Example:
              if number % 2 == 0: 
                  print(“Even number”) 
  
 ## Blank Lines:
-* Leave 2 blank lines between class definitions and module-level functions.
-* Leave 1 blank line between methods in a class.
-* Use blank lines as needed in functions, methods, and modules to visually split up logical blocks of code.
+Use the Newline Characters ' \n ' or ' \r\n ' You can use the PHP newline characters \n or \r\n to create a new line inside the source code. However, if you want the line breaks to be visible in the browser too, you can use the PHP nl2br() function which inserts HTML line breaks before all newlines in a string.
 ### Example:
-              import re
-              import glob
-              import sys
-
-              import requests
-              import scrapy
-
-              from flask import Flask
-              from my_local_module import MyClass
-
-
-              def top_level_function1():
-                  pass
-
-
-              def top_level_function2():
-                  pass
-
-
-              class TestClass(object):
-    
-                  def class_method1():
-                      pass
-
-                  def class_method2():
-                      pass
-
-
-             class TestClass2(object):
-    
-                 def class2_method1():
-                     pass
-
-                 def class2_method2():
-                     pass
-
-
+      <?php
+         echo "If you view the page source \r\n you will find a newline in this string.";
+         echo "<br>";
+         echo nl2br("You will find the \n newlines in this string \r\n on the browser window.");
+      ?>        
 
 ## Imports:
-* Python modules can get access to code from another module by importing the file/function using the import keyword. 
-* Always put the imports at the top of the file before module globals and constants
-* Imports should be on separate lines
+The ability to refer to an external fully qualified name with an alias, or importing, is an important feature of namespaces. This is similar to the ability of unix-based filesystems to create symbolic links to a file or to a directory.
+
+PHP can alias(/import) constants, functions, classes, interfaces, and namespaces.
 ### Example: 
-                 #Yes
-                 import os
-                 import sys
- 
-                 #No
-                 import os, sys
-
-* Group imports in the following orders:
- > 1. Standard library imports.
- > 2. Related library imports.
- > 3. Local library specific imports.
-### Example:
-
-                   #Standard system imports
-                   import re
-                   import glob
-                   import sys
-
-                   #Related third party imports
-                   import requests
-                   import scrapy
-                   from flask import Flask
-
-                   #Local application/library specific imports
-                   from my_local_module import MyClass1, MyClass
-              
-## String Quotes:
-In python, Single quote and double quote both are allowed for wrapping Strings. However we’ll use double quotes to contain Strings.
-### Example:
-                 string = “This is a string”
+                namespace foo;
+                use My\Full\Classname as Another;
+                use ArrayObject;
+                use function My\Full\functionName as func;
 
 
 ## Comments:
-Comments are used to explain the codes for better understanding. Usually we’ll comment using # followed by a single space.
-### Example:
-            # Add two numbers
-            Sum = first_number + second_number
+Use the Syntax "// text" and "/* text */" Comments are usually written within the block of PHP code to explain the functionality of the code.
+PHP multi-line line comment begins with /*, and ends with */.
 
-Multi-line comments don’t really have any special syntax. We can insert # for each line or docstrings can be used for multi-line comments. In our project, we’ll stick to docstrings for multi-line comments.
+### Example:
+            echo "Hello World!"; // Output "Hello World!"
+              /* The following line of code
+                will output the "Hello World!" message */
+            echo "Hello World!";
+
 
 ## Docstrings:
-Docstrings are used for documentation purposes. We’ll use docstrings for all public modules, functions, classes, and methods. Docstrings are not necessary for non-public methods. <br>
-Docstring comments should consist of a short summary line, optionally (but usually) followed by a blank line, then additional paragraphs with further explanation.
+PHPDocumentor is the most advanced automatic documentation system written for PHP, in PHP. This package has many features:
+*ability to parse any PHP file, regardless of documentation format
+*is designed specifically for PHP, and so documents all constants, functions, classes, methods, and class variables
+*A DocBlock contains three basic segments in this order:
+          Short Description
+          Long Description
+          Tags
 ### Example:
-             """
-             This is a multi-line comment.
-             We can use this for
-             documentation purposes.
-             """
-
+             
+           /**
+             * return the date of Easter
+             * 
+             * Using the formula from "Formulas that are way too complicated for anyone to 
+             * ever understand except for me" by Irwin Nerdy, this function calculates the 
+             * date of Easter given a date in the Ancient Mayan Calendar, if you can also
+             * guess the birthday of the author.
+           */
