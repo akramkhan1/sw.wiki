@@ -12,5 +12,4 @@
 
 ## Actions:
 1 .Trello card and team create.
-
 2.Deadline fixing for the assigned job.
